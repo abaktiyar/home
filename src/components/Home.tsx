@@ -12,6 +12,11 @@ import Res from './Res';
 import AboutMe from './AboutMe';
 import BackToTop from './BackToTop';
 
+// A section becomes "active" when it crosses a thin band around the middle of
+// the viewport. Requiring the whole section to be visible never fires for
+// sections taller than the screen.
+const SECTION_VIEWPORT = { margin: "-45% 0px -50% 0px", amount: "some" as const };
+
 const Home = () => {
     const [selectedPage, setSelectedPage] = useState('home');
     const [isTopOfPage, setIsTopOfPage] = useState(true);
@@ -47,7 +52,7 @@ const Home = () => {
             </div>
 
             <motion.div
-                viewport={{ margin: "0px 0px -200px 0px", amount: "all" }}
+                viewport={SECTION_VIEWPORT}
                 onViewportEnter={() => setSelectedPage("home")}
             >
                 <div className="md:h-[100vh]">
@@ -60,7 +65,7 @@ const Home = () => {
 
             <div className="mx-auto h-full">
                 <motion.div
-                    viewport={{ margin: "0px 0px -200px 0px", amount: "all" }}
+                    viewport={SECTION_VIEWPORT}
                     onViewportEnter={() => setSelectedPage("about")}
                 >
                     <AboutMe setSelectedPage={setSelectedPage} />
@@ -70,7 +75,7 @@ const Home = () => {
             <LineGradient />
 
             <motion.div
-                viewport={{ margin: "0px 0px -200px 0px", amount: "all" }}
+                viewport={SECTION_VIEWPORT}
                 onViewportEnter={() => setSelectedPage("skills")}
             >
                 <Skills />
@@ -79,7 +84,7 @@ const Home = () => {
             <LineGradient />
 
             <motion.div
-                viewport={{ margin: "0px 0px -200px 0px", amount: "all" }}
+                viewport={SECTION_VIEWPORT}
                 onViewportEnter={() => setSelectedPage("projects")}
             >
                 <Res />
@@ -87,7 +92,7 @@ const Home = () => {
 
             <div className="w-full mx-auto md:h-full bg-black">
                 <motion.div
-                    viewport={{ margin: "0px 0px -200px 0px", amount: "all" }}
+                    viewport={SECTION_VIEWPORT}
                     onViewportEnter={() => setSelectedPage("contact")}
                 >
                     <Contact />
