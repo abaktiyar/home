@@ -1,8 +1,8 @@
 import { useState } from "react";
-import LineGradient from "../components/LineGradient";
 import { useForm } from "react-hook-form";
 import { motion } from "framer-motion";
 import useMediaQuery from '../hooks/useMediaQuery';
+import contactImage from '../assets/contact-image.jpeg';
 
 interface ContactFormFields {
     name: string;
@@ -14,7 +14,7 @@ type SubmitStatus = "idle" | "sending" | "sent" | "error";
 
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/assylzhan27@gmail.com";
 
-const inputClasses =
+const inputClassName =
     "w-full rounded-md font-semibold placeholder-gray-400 p-3 border border-gray-300 focus:outline-none focus:border-red-400 focus:ring-1 focus:ring-red-400 transition duration-200";
 
 const Contact = () => {
@@ -35,10 +35,8 @@ const Contact = () => {
                 headers: { "Content-Type": "application/json", Accept: "application/json" },
                 body: JSON.stringify({ ...data, _subject: `Portfolio message from ${data.name}` }),
             });
-            const json = await res.json().catch(() => ({}));
-            if (!res.ok || String(json.success) !== "true") {
-                throw new Error(json.message || `HTTP ${res.status}`);
-            }
+            const body = await res.json();
+            if (!res.ok || String(body.success) !== "true") throw new Error("Message was not accepted");
             setStatus("sent");
             reset();
         } catch {
@@ -47,30 +45,26 @@ const Contact = () => {
     };
 
     return (
-        <section id="contact" className="py-24 md:py-32 w-5/6 mx-auto">
+        <section id="contact" className="section-container py-24 md:py-32">
             <motion.div
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ duration: 0.5 }}
                 variants={{
-                    hidden: { opacity: 0, x: 50 },
+                    hidden: { opacity: 0, x: -50 },
                     visible: { opacity: 1, x: 0 },
                 }}
-                className="flex justify-end w-full"
+                className="mb-12"
             >
-                <div>
-                    <p className="font-semibold text-4xl">
-                        <span className="text-red-500">CONTACT ME</span>
-                    </p>
-                    <div className="flex md:justify-end my-5">
-                        <LineGradient width="w-1/2" />
-                    </div>
-                </div>
+                <p className="text-4xl font-bold inline border-b-4 border-red-500 text-white">Contact</p>
+                <p className="mt-6 text-gray-400 max-w-md">
+                    Have a role, project or question in mind? Send me a message and I'll get back to you.
+                </p>
             </motion.div>
 
             <div className="md:flex md:justify-between gap-16">
-                {isAboveSmallScreen ? (
+                {isAboveSmallScreen && (
                     <motion.div
                         initial="hidden"
                         whileInView="visible"
@@ -80,13 +74,13 @@ const Contact = () => {
                             hidden: { opacity: 0, y: 50 },
                             visible: { opacity: 1, y: 0 },
                         }}
-                        className="basis-1/2 flex justify-center "
+                        className="basis-1/2 flex justify-center"
                     >
                         <img
                             className="rounded-lg w-full max-w-xs md:max-w-sm object-cover"
-                            src={require("../assets/contact-image.jpeg")} alt="" />
+                            src={contactImage} alt="" />
                     </motion.div>
-                ) : null}
+                )}
 
                 <motion.div
                     initial="hidden"
@@ -103,11 +97,11 @@ const Contact = () => {
                         <label htmlFor="contact-name" className="sr-only">Name</label>
                         <input
                             id="contact-name"
-                            className={inputClasses}
+                            className={inputClassName}
                             type="text"
                             placeholder="NAME"
                             autoComplete="name"
-                            aria-invalid={errors.name ? "true" : "false"}
+                            aria-invalid={!!errors.name}
                             {...register("name", {
                                 required: true,
                                 maxLength: 100,
@@ -123,11 +117,11 @@ const Contact = () => {
                         <label htmlFor="contact-email" className="sr-only">Email</label>
                         <input
                             id="contact-email"
-                            className={`${inputClasses} mt-5`}
+                            className={`${inputClassName} mt-5`}
                             type="email"
                             placeholder="EMAIL"
                             autoComplete="email"
-                            aria-invalid={errors.email ? "true" : "false"}
+                            aria-invalid={!!errors.email}
                             {...register("email", {
                                 required: true,
                                 pattern: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
@@ -143,11 +137,10 @@ const Contact = () => {
                         <label htmlFor="contact-message" className="sr-only">Message</label>
                         <textarea
                             id="contact-message"
-                            className={`${inputClasses} mt-5`}
+                            className={`${inputClassName} mt-5`}
                             placeholder="MESSAGE"
                             rows={4}
-                            cols={50}
-                            aria-invalid={errors.message ? "true" : "false"}
+                            aria-invalid={!!errors.message}
                             {...register("message", {
                                 required: true,
                                 maxLength: 2000,

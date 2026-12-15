@@ -1,41 +1,35 @@
+import { IconType } from 'react-icons';
+import { FaLinkedin, FaGithub, FaInstagram, FaFacebook, FaYoutube } from 'react-icons/fa';
+
+interface SocialLink {
+    label: string;
+    href: string;
+    icon: IconType;
+}
+
+const socialLinks: SocialLink[] = [
+    { label: 'LinkedIn profile', href: 'https://www.linkedin.com/in/abaktiyar/', icon: FaLinkedin },
+    { label: 'GitHub profile', href: 'https://www.github.com/abaktiyar', icon: FaGithub },
+    { label: 'Instagram profile', href: 'https://www.instagram.com/abaktiyar_', icon: FaInstagram },
+    { label: 'Facebook profile', href: 'https://www.facebook.com/asylzhan.bakhtiyar/', icon: FaFacebook },
+    { label: 'YouTube channel', href: 'https://www.youtube.com/@angis27', icon: FaYoutube },
+];
+
 const SocialMediaIcons = () => {
     return (
-        <div className="flex m-3 justify-center md:justify-start my-10 gap-7">
-            <a
-                aria-label="LinkedIn profile"
-                className="hover:opacity-50 hover:scale-110 transition duration-200"
-                href="https://www.linkedin.com/in/abaktiyar/"
-                target="_blank" rel="noopener noreferrer">
-                <img alt="" src={require("../assets/linkedin.png")} width="30" />
-            </a>
-            <a
-                aria-label="GitHub profile"
-                className="hover:opacity-50 hover:scale-110 transition duration-200"
-                href="https://www.github.com/abaktiyar"
-                target="_blank" rel="noopener noreferrer">
-                <img alt="" src={require("../assets/github.png")} width="25" />
-            </a>
-            <a
-                aria-label="Instagram profile"
-                className="hover:opacity-50 hover:scale-110 transition duration-200"
-                href="https://www.instagram.com/abaktiyar_"
-                target="_blank" rel="noopener noreferrer">
-                <img alt="" src={require("../assets/instagram.png")} width="25" />
-            </a>
-            <a
-                aria-label="Facebook profile"
-                className="hover:opacity-50 hover:scale-110 transition duration-200"
-                href="https://www.facebook.com/asylzhan.bakhtiyar/"
-                target="_blank" rel="noopener noreferrer">
-                <img alt="" src={require("../assets/facebook.png")} width="25" />
-            </a>
-            <a
-                aria-label="YouTube channel"
-                className="hover:opacity-50 hover:scale-110 transition duration-200"
-                href="https://www.youtube.com/@angis27"
-                target="_blank" rel="noopener noreferrer">
-                <img alt="" src={require("../assets/youtube.png")} width="25" />
-            </a>
+        <div className="flex justify-center md:justify-start gap-6 my-8">
+            {socialLinks.map(({ label, href, icon: Icon }) => (
+                <a
+                    key={href}
+                    aria-label={label}
+                    className="hover:opacity-60 hover:scale-110 transition duration-200"
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <Icon size={26} aria-hidden />
+                </a>
+            ))}
         </div>
     );
 }

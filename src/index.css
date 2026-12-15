@@ -3,10 +3,20 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .section-container {
+    @apply w-full max-w-7xl mx-auto px-6 sm:px-10 md:px-16;
+  }
+}
+
 html,
 body #root,
 .app {
   height: 100%;
-
   background-color: white;
+}
+
+/* Keeps the 3D carousel from widening the page. On <body> this would be passed to the viewport, which ignores `clip`. */
+.app {
+  overflow-x: clip;
 }

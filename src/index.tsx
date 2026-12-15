@@ -1,10 +1,9 @@
-import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import { HashRouter } from 'react-router-dom';
 
-let pageTitle = document.title;
+const pageTitle = document.title;
 window.addEventListener('blur', () => {
     document.title = 'Come back here';
 });
@@ -15,7 +14,7 @@ window.addEventListener('focus', () => {
 const root = ReactDOM.createRoot(document.getElementById('root')!);
 
 root.render(
-    <HashRouter>
+    <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <App />
     </HashRouter>
 );

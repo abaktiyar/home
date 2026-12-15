@@ -1,10 +1,6 @@
 import { motion } from "framer-motion";
 import { FaGraduationCap, FaLaptopCode, FaRocket } from "react-icons/fa";
-import Resume from "./Resume";
-
-interface AboutMeProps {
-    setSelectedPage: (page: string) => void;
-}
+import ResumeButton from "./ResumeButton";
 
 const traits = [
     { icon: <FaGraduationCap size={22} />, label: "CS Graduate", desc: "Bachelor's degree in Computer Science" },
@@ -14,12 +10,11 @@ const traits = [
 
 const tags = ["Clean Code", "Reliability", "Efficiency", "Collaboration", "Growth"];
 
-const AboutMe = ({ setSelectedPage }: AboutMeProps) => {
+const AboutMe = () => {
     return (
         <section id="about">
-            <div className="relative w-full min-h-screen bg-black text-gray-300 overflow-hidden flex items-center">
+            <div className="relative w-full md:min-h-screen bg-black text-gray-300 overflow-hidden flex items-center">
 
-                {/* Subtle dot-grid background texture */}
                 <div
                     className="absolute inset-0 opacity-[0.04] pointer-events-none"
                     style={{
@@ -28,12 +23,10 @@ const AboutMe = ({ setSelectedPage }: AboutMeProps) => {
                     }}
                 />
 
-                {/* Soft red glow behind content */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] rounded-full opacity-[0.06] blur-3xl bg-red-500 pointer-events-none" />
 
-                <div className="relative z-10 max-w-5xl mx-auto px-6 py-24 w-full">
+                <div className="relative z-10 section-container py-24">
 
-                    {/* Section heading */}
                     <motion.div
                         initial={{ opacity: 0, y: -20 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -46,7 +39,6 @@ const AboutMe = ({ setSelectedPage }: AboutMeProps) => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-14 items-center">
 
-                        {/* Left: Tagline + trait cards */}
                         <div>
                             <motion.div
                                 initial={{ opacity: 0, x: -40 }}
@@ -58,9 +50,10 @@ const AboutMe = ({ setSelectedPage }: AboutMeProps) => {
                                 <p className="text-gray-500 text-xs tracking-widest uppercase mb-3 font-opensans">
                                     A bit more about me
                                 </p>
-                                <h2 className="text-3xl font-bold font-playfair leading-snug text-white">
+                                <h2 className="text-[1.7rem] sm:text-3xl font-bold font-playfair leading-snug text-white">
                                     Building software that{" "}
-                                    <span className="text-red-500">lasts</span>,<br />
+                                    <span className="text-red-500">lasts</span>,{" "}
+                                    <br className="hidden md:block" />
                                     not just software that{" "}
                                     <span className="text-red-500">works</span>.
                                 </h2>
@@ -88,7 +81,6 @@ const AboutMe = ({ setSelectedPage }: AboutMeProps) => {
                             </div>
                         </div>
 
-                        {/* Right: Terminal-style bio card */}
                         <motion.div
                             initial={{ opacity: 0, x: 40 }}
                             whileInView={{ opacity: 1, x: 0 }}
@@ -97,7 +89,6 @@ const AboutMe = ({ setSelectedPage }: AboutMeProps) => {
                         >
                             <div className="rounded-xl border border-gray-800 bg-white/[0.02] overflow-hidden">
 
-                                {/* Terminal title bar */}
                                 <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-800 bg-white/[0.02]">
                                     <span className="w-3 h-3 rounded-full bg-red-500/80" />
                                     <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
@@ -113,10 +104,8 @@ const AboutMe = ({ setSelectedPage }: AboutMeProps) => {
                                         long-lasting code that not only meets functional needs but also endures.
                                     </p>
 
-                                    {/* Divider */}
                                     <div className="my-5 border-t border-gray-800" />
 
-                                    {/* Tags */}
                                     <div className="flex flex-wrap gap-2">
                                         {tags.map((tag, i) => (
                                             <motion.span
@@ -134,7 +123,6 @@ const AboutMe = ({ setSelectedPage }: AboutMeProps) => {
                                 </div>
                             </div>
 
-                            {/* Resume button */}
                             <motion.div
                                 initial={{ opacity: 0, y: 16 }}
                                 whileInView={{ opacity: 1, y: 0 }}
@@ -142,7 +130,7 @@ const AboutMe = ({ setSelectedPage }: AboutMeProps) => {
                                 transition={{ duration: 0.5, delay: 0.6 }}
                                 className="mt-6 hover:scale-105 transition-transform ease-in"
                             >
-                                <Resume />
+                                <ResumeButton />
                             </motion.div>
                         </motion.div>
 

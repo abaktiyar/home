@@ -1,4 +1,15 @@
-
-# ignore node modules directory and all files in it
+# dependencies
 node_modules/
 
+# build output
+build/
+dist/
+
+# local env files
+.env*.local
+
+# logs
+npm-debug.log*
+
+# OS / editor junk
+.DS_Store

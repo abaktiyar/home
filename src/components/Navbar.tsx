@@ -1,45 +1,38 @@
-import { useState } from 'react';
-import AnchorLink from 'react-anchor-link-smooth-scroll';
-import useMediaQuery from '../hooks/useMediaQuery';
-import { motion } from 'framer-motion';
+import { KeyboardEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import ScrollLink from './ScrollLink';
+import useMediaQuery from '../hooks/useMediaQuery';
+import { NAV_ITEMS, NavItem } from '../navigation';
+import menuIcon from '../assets/menu-icon.svg';
+import closeIcon from '../assets/close-icon.svg';
 
-interface SmoothLinkProps {
-    page: string;
-    selectedPage: string;
-    setSelectedPage: (page: string) => void;
-    isAboveSmallScreen: boolean;
-    isTopOfPage: boolean;
+interface NavLinkProps {
+    item: NavItem;
+    isSelected: boolean;
+    inMobileMenu: boolean;
+    onClick: () => void;
 }
 
-const SmoothLink = ({ page, selectedPage, setSelectedPage, isAboveSmallScreen }: SmoothLinkProps) => {
-    const defaultSize = isAboveSmallScreen ? 'text-base' : 'text-2xl hover:text-yellow';
-    const lowerCasePage = page.toLowerCase();
+const NavLink = ({ item, isSelected, inMobileMenu, onClick }: NavLinkProps) => {
+    const className = `relative inline-block transition duration-500 group ${isSelected ? 'text-red-500' : ''}
+        ${inMobileMenu ? 'text-2xl hover:text-yellow-400' : 'text-base'}`;
 
-    if (lowerCasePage === "resume") return (
-        <Link to="/resume" className={`relative inline-block cursor-pointer ${selectedPage === lowerCasePage ? 'text-red-500' : ''}
-        transition duration-500 ${defaultSize} group`}>
-            <div className="max-w-md">
-                {page}
-                {isAboveSmallScreen && <span className={`absolute bottom-0 left-0 inline-block w-full h-0.5 bg-gray-800 transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100`}></span>}
-            </div>
-        </Link>
+    const content = (
+        <>
+            {item.label}
+            {!inMobileMenu && (
+                <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gray-800 scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100" />
+            )}
+        </>
     );
 
-    return (
-        <AnchorLink
-            className={`relative inline-block cursor-pointer ${selectedPage === lowerCasePage ? 'text-red-500' : ''}
-            transition duration-500 ${defaultSize} group`}
-            href={`#${lowerCasePage}`}
-            onClick={() => setSelectedPage(lowerCasePage)}
-        >
-            <div className="max-w-md">
-                {page}
-                {isAboveSmallScreen && <span className={`absolute bottom-0 left-0 inline-block w-full h-0.5 bg-gray-800 transform scale-x-0 origin-left transition-transform duration-300 group-hover:scale-x-100`}></span>}
-            </div>
-        </AnchorLink>
+    return item.route ? (
+        <Link to={item.route} className={className} onClick={onClick}>{content}</Link>
+    ) : (
+        <ScrollLink href={`#${item.id}`} className={className} onClick={onClick}>{content}</ScrollLink>
     );
-}
+};
 
 interface NavbarProps {
     isTopOfPage: boolean;
@@ -48,22 +41,30 @@ interface NavbarProps {
 }
 
 const Navbar = ({ isTopOfPage, selectedPage, setSelectedPage }: NavbarProps) => {
-    const [isMenuToggled, setIsMenuToggled] = useState(false);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
     const isAboveSmallScreen = useMediaQuery('(min-width: 768px)');
-    const navbarBackground = isTopOfPage ? 'shadow-none' : 'bg-white/95 md:bg-white/90 md:backdrop-blur-md shadow-sm border-b border-gray-100';
+    const navbarBackground = isTopOfPage ? 'shadow-none' : 'bg-white shadow-sm border-b border-gray-100';
 
-    const handleLinkClick = (page: string) => {
-        setSelectedPage(page);
-        setIsMenuToggled(false);
-    }
+    const handleKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+        if (e.key === 'Escape') setIsMenuOpen(false);
+    };
 
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
-        if (e.key === 'Escape') setIsMenuToggled(false);
-    }
+    const navLinks = NAV_ITEMS.map((item) => (
+        <NavLink
+            key={item.id}
+            item={item}
+            isSelected={selectedPage === item.id}
+            inMobileMenu={!isAboveSmallScreen}
+            onClick={() => {
+                setSelectedPage(item.id);
+                setIsMenuOpen(false);
+            }}
+        />
+    ));
 
     return (
         <nav className={`${navbarBackground} transition-[background-color,box-shadow,border-color] duration-200 z-40 w-full fixed top-0 py-3 md:py-6`} onKeyDown={handleKeyDown}>
-            <div className="flex items-center justify-between mx-auto px-4 md:px-16">
+            <div className="flex items-center justify-between mx-auto px-6 sm:px-10 md:px-16">
                 <h4
                     className="font-playfair text-lg md:text-3xl font-bold flex-1 min-w-0 truncate mr-4 cursor-pointer"
                     onClick={() => setSelectedPage('home')}
@@ -72,45 +73,35 @@ const Navbar = ({ isTopOfPage, selectedPage, setSelectedPage }: NavbarProps) => 
                 </h4>
                 {isAboveSmallScreen ? (
                     <div className="flex justify-between gap-16 font-opensans text-sm font-semibold">
-                        <SmoothLink page="Home" selectedPage={selectedPage} setSelectedPage={setSelectedPage} isAboveSmallScreen={isAboveSmallScreen} isTopOfPage={isTopOfPage} />
-                        <SmoothLink page="Resume" selectedPage={selectedPage} setSelectedPage={setSelectedPage} isAboveSmallScreen={isAboveSmallScreen} isTopOfPage={isTopOfPage} />
-                        <SmoothLink page="About" selectedPage={selectedPage} setSelectedPage={setSelectedPage} isAboveSmallScreen={isAboveSmallScreen} isTopOfPage={isTopOfPage} />
-                        <SmoothLink page="Skills" selectedPage={selectedPage} setSelectedPage={setSelectedPage} isAboveSmallScreen={isAboveSmallScreen} isTopOfPage={isTopOfPage} />
-                        <SmoothLink page="Projects" selectedPage={selectedPage} setSelectedPage={setSelectedPage} isAboveSmallScreen={isAboveSmallScreen} isTopOfPage={isTopOfPage} />
-                        <SmoothLink page="Contact" selectedPage={selectedPage} setSelectedPage={setSelectedPage} isAboveSmallScreen={isAboveSmallScreen} isTopOfPage={isTopOfPage} />
+                        {navLinks}
                     </div>
                 ) : (
                     <div className="shrink-0">
                         <button
                             className='rounded-full bg-red-500 p-2'
-                            onClick={() => setIsMenuToggled(!isMenuToggled)}
+                            onClick={() => setIsMenuOpen(true)}
                             aria-label="Open navigation menu"
-                            aria-expanded={isMenuToggled}
+                            aria-expanded={isMenuOpen}
                         >
-                            <img alt="" className="brightness-0" src={require("../assets/menu-icon.svg").default} />
+                            <img alt="" className="brightness-0" src={menuIcon} />
                         </button>
 
-                        {isMenuToggled && (
+                        {isMenuOpen && (
                             <motion.div
                                 initial={{ opacity: 0, y: -1000 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.5, ease: 'easeInOut' }}
                                 className="fixed top-0 left-0 w-full h-full bg-black text-white p-4 overflow-y-auto z-50"
                             >
-                                <div className='flex flex-col gap-4 mx-auto mt-50 justify-center h-full bg-black'>
-                                    <SmoothLink page="Home" selectedPage={selectedPage} setSelectedPage={() => handleLinkClick('home')} isAboveSmallScreen={isAboveSmallScreen} isTopOfPage={isTopOfPage} />
-                                    <SmoothLink page="About" selectedPage={selectedPage} setSelectedPage={() => handleLinkClick('about')} isAboveSmallScreen={isAboveSmallScreen} isTopOfPage={isTopOfPage} />
-                                    <SmoothLink page="Resume" selectedPage={selectedPage} setSelectedPage={() => handleLinkClick('resume')} isAboveSmallScreen={isAboveSmallScreen} isTopOfPage={isTopOfPage} />
-                                    <SmoothLink page="Skills" selectedPage={selectedPage} setSelectedPage={() => handleLinkClick('skills')} isAboveSmallScreen={isAboveSmallScreen} isTopOfPage={isTopOfPage} />
-                                    <SmoothLink page="Projects" selectedPage={selectedPage} setSelectedPage={() => handleLinkClick('projects')} isAboveSmallScreen={isAboveSmallScreen} isTopOfPage={isTopOfPage} />
-                                    <SmoothLink page="Contact" selectedPage={selectedPage} setSelectedPage={() => handleLinkClick('contact')} isAboveSmallScreen={isAboveSmallScreen} isTopOfPage={isTopOfPage} />
+                                <div className='flex flex-col items-center justify-center gap-6 h-full'>
+                                    {navLinks}
                                 </div>
                                 <button
-                                    className='absolute right-16 top-10 rounded-full bg-red-500 p-2'
-                                    onClick={() => setIsMenuToggled(!isMenuToggled)}
+                                    className='absolute right-6 sm:right-10 top-3 rounded-full bg-red-500 p-2'
+                                    onClick={() => setIsMenuOpen(false)}
                                     aria-label="Close navigation menu"
                                 >
-                                    <img alt="" src={require("../assets/close-icon.svg").default} />
+                                    <img alt="" className="brightness-0" src={closeIcon} />
                                 </button>
                             </motion.div>
                         )}
@@ -119,6 +110,6 @@ const Navbar = ({ isTopOfPage, selectedPage, setSelectedPage }: NavbarProps) => 
             </div>
         </nav>
     );
-}
+};
 
 export default Navbar;

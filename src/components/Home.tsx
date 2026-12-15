@@ -8,14 +8,12 @@ import LineGradient from './LineGradient';
 import Skills from './Skills';
 import Contact from './Contact';
 import Footer from './Footer';
-import Res from './Res';
+import Projects from './Projects';
 import AboutMe from './AboutMe';
 import BackToTop from './BackToTop';
 
-// A section becomes "active" when it crosses a thin band around the middle of
-// the viewport. Requiring the whole section to be visible never fires for
-// sections taller than the screen.
-const SECTION_VIEWPORT = { margin: "-45% 0px -50% 0px", amount: "some" as const };
+// A section counts as active while it crosses this band in the middle of the viewport.
+const ACTIVE_SECTION_VIEWPORT = { margin: '-45% 0px -50% 0px', amount: 'some' as const };
 
 const Home = () => {
     const [selectedPage, setSelectedPage] = useState('home');
@@ -24,14 +22,12 @@ const Home = () => {
 
     useEffect(() => {
         const handleScroll = () => {
-            if (window.scrollY === 0) {
-                setIsTopOfPage(true);
-                setSelectedPage('home');
-            }
-            if (window.scrollY !== 0) setIsTopOfPage(false);
+            const isAtTop = window.scrollY === 0;
+            setIsTopOfPage(isAtTop);
+            if (isAtTop) setSelectedPage('home');
         };
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
     return (
@@ -42,41 +38,35 @@ const Home = () => {
                 setSelectedPage={setSelectedPage}
             />
 
-            <div className="w-5/6 mx-auto md:h-full">
-                {isDesktop && (
-                    <DotGroup
-                        selectedPage={selectedPage}
-                        setSelectedPage={setSelectedPage}
-                    />
-                )}
-            </div>
+            {isDesktop && (
+                <DotGroup
+                    selectedPage={selectedPage}
+                    setSelectedPage={setSelectedPage}
+                />
+            )}
 
             <motion.div
-                viewport={SECTION_VIEWPORT}
-                onViewportEnter={() => setSelectedPage("home")}
+                viewport={ACTIVE_SECTION_VIEWPORT}
+                onViewportEnter={() => setSelectedPage('home')}
+                className="md:h-[100vh]"
             >
-                <div className="md:h-[100vh]">
-                    <Landing setSelectedPage={setSelectedPage} />
-                </div>
+                <Landing setSelectedPage={setSelectedPage} />
             </motion.div>
 
             <LineGradient />
-            <div className='w-5/6 mx-auto md:h-full'></div>
 
-            <div className="mx-auto h-full">
-                <motion.div
-                    viewport={SECTION_VIEWPORT}
-                    onViewportEnter={() => setSelectedPage("about")}
-                >
-                    <AboutMe setSelectedPage={setSelectedPage} />
-                </motion.div>
-            </div>
+            <motion.div
+                viewport={ACTIVE_SECTION_VIEWPORT}
+                onViewportEnter={() => setSelectedPage('about')}
+            >
+                <AboutMe />
+            </motion.div>
 
             <LineGradient />
 
             <motion.div
-                viewport={SECTION_VIEWPORT}
-                onViewportEnter={() => setSelectedPage("skills")}
+                viewport={ACTIVE_SECTION_VIEWPORT}
+                onViewportEnter={() => setSelectedPage('skills')}
             >
                 <Skills />
             </motion.div>
@@ -84,20 +74,19 @@ const Home = () => {
             <LineGradient />
 
             <motion.div
-                viewport={SECTION_VIEWPORT}
-                onViewportEnter={() => setSelectedPage("projects")}
+                viewport={ACTIVE_SECTION_VIEWPORT}
+                onViewportEnter={() => setSelectedPage('projects')}
             >
-                <Res />
+                <Projects />
             </motion.div>
 
-            <div className="w-full mx-auto md:h-full bg-black">
-                <motion.div
-                    viewport={SECTION_VIEWPORT}
-                    onViewportEnter={() => setSelectedPage("contact")}
-                >
-                    <Contact />
-                </motion.div>
-            </div>
+            <motion.div
+                viewport={ACTIVE_SECTION_VIEWPORT}
+                onViewportEnter={() => setSelectedPage('contact')}
+                className="bg-black"
+            >
+                <Contact />
+            </motion.div>
 
             <Footer />
             <BackToTop />
