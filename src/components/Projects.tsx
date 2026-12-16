@@ -52,8 +52,6 @@ const projects: Project[] = [
     },
 ];
 
-const cardColors = ['#2c7be5', '#38b2ac', '#d6336c', '#4c9f70', '#7048e8', '#9c36b5', '#f76707', '#1098ad'];
-
 const VISIBLE_CARDS = 3;
 
 interface CarouselItemStyle extends CSSProperties {
@@ -106,20 +104,20 @@ const Carousel = ({ children }: { children: ReactNode }) => {
     );
 };
 
-const ProjectCard = ({ title, description, link, color }: Project & { color: string }) => (
+const ProjectCard = ({ title, description, link }: Project) => (
     <a
-        className="project-card border-gray-200 border-2 flex flex-col justify-between"
-        style={{ backgroundColor: color }}
+        className="group flex flex-col justify-between w-full h-full p-5 sm:p-6 md:p-8 rounded-xl bg-white border border-gray-300 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.12)]
+            hover:border-red-500/50 hover:shadow-[0_8px_30px_-6px_rgba(0,0,0,0.18)] transition-all duration-300 overflow-hidden select-none"
         href={link}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`View ${title} on GitHub`}
     >
         <div>
-            <h2>{title}</h2>
-            <p>{description}</p>
+            <h2 className="text-lg sm:text-xl md:text-2xl font-bold leading-tight text-gray-900 mb-3">{title}</h2>
+            <p className="text-sm sm:text-[0.95rem] md:text-base leading-relaxed text-gray-600">{description}</p>
         </div>
-        <span className="mt-6 text-sm font-semibold opacity-[0.85]">View on GitHub →</span>
+        <span className="mt-6 text-sm font-semibold text-red-500 group-hover:text-red-600">View on GitHub →</span>
     </a>
 );
 
@@ -137,8 +135,8 @@ const Projects = () => (
             </motion.div>
         </div>
         <Carousel>
-            {projects.map((project, i) => (
-                <ProjectCard key={project.link} {...project} color={cardColors[i % cardColors.length]} />
+            {projects.map((project) => (
+                <ProjectCard key={project.link} {...project} />
             ))}
         </Carousel>
     </section>

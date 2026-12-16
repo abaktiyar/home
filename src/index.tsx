@@ -3,12 +3,13 @@ import './index.css';
 import App from './App';
 import { HashRouter } from 'react-router-dom';
 
-const pageTitle = document.title;
+let titleBeforeBlur = document.title;
 window.addEventListener('blur', () => {
+    titleBeforeBlur = document.title;
     document.title = 'Come back here';
 });
 window.addEventListener('focus', () => {
-    document.title = pageTitle;
+    document.title = titleBeforeBlur;
 });
 
 const root = ReactDOM.createRoot(document.getElementById('root')!);

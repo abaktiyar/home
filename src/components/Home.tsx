@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import useMediaQuery from '../hooks/useMediaQuery';
 import Navbar from './Navbar';
 import DotGroup from './DotGroup';
@@ -11,31 +11,21 @@ import Footer from './Footer';
 import Projects from './Projects';
 import AboutMe from './AboutMe';
 import BackToTop from './BackToTop';
+import { NAV_ITEMS } from '../navigation';
 
 // A section counts as active while it crosses this band in the middle of the viewport.
 const ACTIVE_SECTION_VIEWPORT = { margin: '-45% 0px -50% 0px', amount: 'some' as const };
 
 const Home = () => {
     const [selectedPage, setSelectedPage] = useState('home');
-    const [isTopOfPage, setIsTopOfPage] = useState(true);
     const isDesktop = useMediaQuery('(min-width: 1060px)');
-
-    useEffect(() => {
-        const handleScroll = () => {
-            const isAtTop = window.scrollY === 0;
-            setIsTopOfPage(isAtTop);
-            if (isAtTop) setSelectedPage('home');
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
 
     return (
         <div>
             <Navbar
-                isTopOfPage={isTopOfPage}
+                items={NAV_ITEMS}
                 selectedPage={selectedPage}
-                setSelectedPage={setSelectedPage}
+                onNavigate={setSelectedPage}
             />
 
             {isDesktop && (

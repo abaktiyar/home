@@ -24,7 +24,7 @@ export interface HonorItem {
 
 export const educationList: EducationItem[] = [
     {
-        name: "Ulsan National Institute of Science and Technology",
+        name: "Ulsan National Institute of Science and Technology (UNIST)",
         period: "Sep 2019 - Feb 2024",
         location: "Ulsan, South Korea",
         specifics: [
@@ -105,44 +105,46 @@ export const honorsList: HonorItem[] = [
 
 export const experienceList: ExperienceItem[] = [
     {
-        position: "Full Stack Developer",
-        company: "Onsquare",
+        position: "Software Engineer",
+        company: "OnSquare",
         link: "https://o-n2.com/",
         period: "Feb 2024 - Present",
         location: "Seoul, South Korea",
         specifics: [
-            "Architected scalable DynamoDB schemas and a robust Java-based serialization utility, ensuring type-safety across complex nested data models.",
-            "Scaled core infrastructure for a 30M+ user application, reducing API overhead by 80% through a high-efficiency in-memory caching strategy.",
-            "Built a WebSocket batch processor to aggregate frequent user actions, reducing server load and cutting round-trip latency in a real-time collaborative editor.",
-            "Optimized the waveform rendering pipeline with a C++/WebAssembly SIMD compute kernel, improving render speed by 50% and removing UI stalls on large files.",
-            "Developed a visual, no-code runtime system for reusable custom tools, reducing repetitive manual setup.",
-            "Enhanced server-side security by implementing a robust type-checker, ensuring secure server calls.",
-            "Designed recommendation algorithms using Scala that increased user task completion rates by 35% through intelligent workflow suggestions."
+            "Performance Optimization: Optimized audio visualization with a C++/WebAssembly SIMD compute kernel, improving render speed by 50% and eliminating UI stalls when processing large files.",
+            "Type System & Scalable Architecture: Designed and implemented a core type system for user-defined, composable data models, integrating AWS DynamoDB and S3 for persistent storage and Redis caching for high-read workloads.",
+            "Scalability: Reduced API overhead by 80% for a 30M+ user application through in-memory caching of high-read data.",
+            "Atomic Operations: Consolidated multi-step workflows into transactional batch operations, using scoped in-memory caching to maintain consistent state and prevent partial failures.",
+            "Real-Time Collaboration: Built WebSocket-based collaboration features that batch frequent user actions to reduce server load, with heartbeat-based session management and locking to prevent conflicting edits.",
+            "AI Integration: Integrated LLMs and generative AI tools into product workflows, providing a unified interface for both cloud-based and on-device inference.",
+            "Technologies: Scala, Java, TypeScript, C++, Node.js, AWS, ZIO, Socket.IO"
         ]
     },
     {
         position: "Research & Development Intern",
-        company: "Center for Soft & Living Matter (IBS)",
-        link: "https://www.ibs.re.kr/softmatt/",
+        company: "Center for Algorithmic and Robotized Synthesis, IBS",
+        link: "https://www.ibs.re.kr/eng/sub02_06_01.do",
         period: "Sep 2023 - Jan 2024",
         location: "Ulsan, South Korea",
         specifics: [
-            "Optimized data processing pipelines using Python multiprocessing and pandas, reducing computation time by 30% for molecular dynamics simulations.",
-            "Processed 5,000+ data points from molecular dynamics simulations, Elastic Network Models (ENMs), and real-world crystal structures using SciPy, performing PCA and covariance analysis to evaluate protein movements, fluctuations, and model accuracy.",
-            "Contributed to the design and development of an advanced algorithm for predicting protein movement properties, improving the accuracy and efficiency of molecular simulations.",
-            "Hosted weekly seminars on protein dynamics and graph theory for the research team."
+            "Parallel Computing: Parallelized molecular-dynamics data pipelines using process-level concurrency and IPC, reducing computation time by 60% across 5,000+ simulation and crystal-structure datasets.",
+            "Data Analysis: Automated the processing and analysis of 5,000+ data points from molecular-dynamics simulations and experimental crystal structures using SciPy, evaluating the performance of Elastic Network Models (ENM).",
+            "Algorithm Development: Co-designed an algorithm for predicting protein movement properties, improving the accuracy and efficiency of molecular simulations.",
+            "Technical Communication: Hosted weekly seminars on protein dynamics and graph theory.",
+            "Technologies: Python, Pandas, Linux, multiprocessing."
         ]
     },
     {
-        position: "Software Engineering Intern",
-        company: "Onsquare",
+        position: "Software Engineer Intern",
+        company: "OnSquare",
         link: "https://o-n2.com/",
         period: "Jun 2023 - Aug 2023",
         location: "Seoul, South Korea",
         specifics: [
-            "Integrated an AI chatbot into the chatting system, enhancing user interactions and engagement in the project.",
-            "Developed a browser-based virtual file system that allows users to simulate an organized data structure within their web environment.",
-            "Utilized TypeScript and RE:DOM to create a responsive and visually appealing UI."
+            "AI Chatbot Integration: Integrated an AI chatbot into the existing chat system, enhancing user interactions and engagement.",
+            "Cross-Browser UI: Developed a responsive user interface using TypeScript and RE:DOM, ensuring consistent functionality across major browsers and screen sizes.",
+            "Virtual File System: Developed a browser-based virtual file system that simulates an organized data structure within the web environment.",
+            "Technologies: TypeScript, RE:DOM, Node.js, HTML, CSS."
         ]
     },
     {

@@ -1,9 +1,9 @@
-import { KeyboardEvent, useState } from 'react';
+import { KeyboardEvent, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ScrollLink from './ScrollLink';
 import useMediaQuery from '../hooks/useMediaQuery';
-import { NAV_ITEMS, NavItem } from '../navigation';
+import { NavItem } from '../navigation';
 import menuIcon from '../assets/menu-icon.svg';
 import closeIcon from '../assets/close-icon.svg';
 
@@ -27,6 +27,9 @@ const NavLink = ({ item, isSelected, inMobileMenu, onClick }: NavLinkProps) => {
         </>
     );
 
+    if (item.href) {
+        return <a href={item.href} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick}>{content}</a>;
+    }
     return item.route ? (
         <Link to={item.route} className={className} onClick={onClick}>{content}</Link>
     ) : (
@@ -35,28 +38,35 @@ const NavLink = ({ item, isSelected, inMobileMenu, onClick }: NavLinkProps) => {
 };
 
 interface NavbarProps {
-    isTopOfPage: boolean;
-    selectedPage: string;
-    setSelectedPage: (page: string) => void;
+    items: NavItem[];
+    selectedPage?: string;
+    onNavigate?: (id: string) => void;
 }
 
-const Navbar = ({ isTopOfPage, selectedPage, setSelectedPage }: NavbarProps) => {
+const Navbar = ({ items, selectedPage, onNavigate }: NavbarProps) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isTopOfPage, setIsTopOfPage] = useState(window.scrollY === 0);
     const isAboveSmallScreen = useMediaQuery('(min-width: 768px)');
     const navbarBackground = isTopOfPage ? 'shadow-none' : 'bg-white shadow-sm border-b border-gray-100';
+
+    useEffect(() => {
+        const handleScroll = () => setIsTopOfPage(window.scrollY === 0);
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     const handleKeyDown = (e: KeyboardEvent<HTMLElement>) => {
         if (e.key === 'Escape') setIsMenuOpen(false);
     };
 
-    const navLinks = NAV_ITEMS.map((item) => (
+    const navLinks = items.map((item) => (
         <NavLink
             key={item.id}
             item={item}
             isSelected={selectedPage === item.id}
             inMobileMenu={!isAboveSmallScreen}
             onClick={() => {
-                setSelectedPage(item.id);
+                onNavigate?.(item.id);
                 setIsMenuOpen(false);
             }}
         />
@@ -65,12 +75,13 @@ const Navbar = ({ isTopOfPage, selectedPage, setSelectedPage }: NavbarProps) => 
     return (
         <nav className={`${navbarBackground} transition-[background-color,box-shadow,border-color] duration-200 z-40 w-full fixed top-0 py-3 md:py-6`} onKeyDown={handleKeyDown}>
             <div className="flex items-center justify-between mx-auto px-6 sm:px-10 md:px-16">
-                <h4
-                    className="font-playfair text-lg md:text-3xl font-bold flex-1 min-w-0 truncate mr-4 cursor-pointer"
-                    onClick={() => setSelectedPage('home')}
+                <Link
+                    to="/home"
+                    className="font-playfair text-lg md:text-3xl font-bold flex-1 min-w-0 truncate mr-4"
+                    onClick={() => onNavigate?.('home')}
                 >
                     Baktiyar Assylzhan
-                </h4>
+                </Link>
                 {isAboveSmallScreen ? (
                     <div className="flex justify-between gap-16 font-opensans text-sm font-semibold">
                         {navLinks}

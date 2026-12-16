@@ -5,7 +5,7 @@ const Footer = () => {
         <footer className="bg-gray-900 pt-6 pb-24 md:pb-10">
             <div className="section-container">
                 <div className="text-white">
-                    <SocialMediaIcons />
+                    <SocialMediaIcons includePersonal />
                 </div>
                 <div className="md:flex md:justify-between md:items-baseline text-center md:text-left">
                     <p className='font-playfair font-semibold text-2xl text-white'>Baktiyar Assylzhan</p>
